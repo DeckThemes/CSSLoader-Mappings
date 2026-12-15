@@ -1,0 +1,36 @@
+# Every hour, add any Steam build Valve ships that isn't in builds/ yet, and open a pull request with the report.
+# Nothing is published until a person merges it.
+name: update
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add new builds
+        run: python -m mappings update --report report.md
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t .
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: steam-update
+          title: Add new Steam builds
+          body-path: report.md
+          commit-message: Add new Steam builds
+          add-paths: |
+            builds/
+            chains.json
+            tables/

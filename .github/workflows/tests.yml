@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t .
+      - name: The outputs build and parse
+        run: |
+          python -m mappings emit --out out
+          python -c "import json; [json.load(open(f'out/{f}')) for f in ('mappings.json', 'beta.json', 'stable.json')]"
