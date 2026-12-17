@@ -128,10 +128,19 @@ def dumps_build(build: Build) -> str:
     return "\n".join(lines)
 
 
-def parent_of(builds: list[Build], branch: str, version: str) -> Build | None:
-    """The build a new one is carried from: the newest earlier build of its branch, or for a branch's first build,
-    the newest earlier stable build."""
+def parent_of(builds: list[Build], branch: str, version: str, kind: str = "webpack") -> Build | None:
+    """The build a new one is carried from.
+
+    A module build keeps its class names from one build to the next, whichever branch ships it, so it is carried
+    from the newest earlier module build of either branch (a stable release is the beta before it, not the stable
+    before it). Anything else is carried from the newest earlier build of its branch, or for a branch's first
+    build, the newest earlier stable build."""
     earlier = [b for b in builds if int(b.version) < int(version)]
+    if kind == "module":
+        module_builds = [b for b in earlier if b.kind == "module"]
+        if module_builds:
+            newest = [b for b in module_builds if b.version == module_builds[-1].version]
+            return next((b for b in newest if b.branch == branch), newest[-1])
     same = [b for b in earlier if b.branch == branch]
     if same:
         return same[-1]

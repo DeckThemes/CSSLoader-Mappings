@@ -65,6 +65,25 @@ class CliTest(unittest.TestCase):
         explained = self.run_cli("explain", "aaaaaaaaaaa-")
         self.assertIn("_Row", explained)
 
+    def test_release_on_both_branches(self):
+        self.run_cli("update", "--steamui", self.stable_ui, "--branch", "stable", "--version", "100")
+        self.run_cli("update", "--steamui", self.beta_ui, "--branch", "beta", "--version", "150")
+        # the beta becomes the stable release, and the beta branch ships that same version
+        report = self.run_cli("update", "--steamui", self.beta_ui, "--branch", "stable", "--version", "200")
+        self.assertIn("Carried from: beta/150", report)   # the module build before it, not the webpack stable
+        report = self.run_cli("update", "--steamui", self.beta_ui, "--branch", "beta", "--version", "200")
+        self.assertIn("Same Steam version as stable/200", report)
+
+        out = os.path.join(self.tmp.name, "out")
+        self.run_cli("emit", "--out", out)
+        for name in ("stable.json", "beta.json"):
+            with open(os.path.join(out, name)) as fp:
+                row = next(v for k, v in json.load(fp).items() if k.endswith("_Row"))
+            self.assertEqual((name, row[-1], A in row), (name, "aaaaaaaaaaa-", True))
+        with open(os.path.join(out, "mappings.json")) as fp:
+            self.assertEqual(json.load(fp)["versions"], {"100": "stable", "150": "beta", "200": "stable"})
+        self.assertIn("stable + beta", self.run_cli("explain", "aaaaaaaaaaa-"))
+
 
 if __name__ == "__main__":
     unittest.main()

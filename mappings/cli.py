@@ -34,18 +34,39 @@ def _steamui_for(repo: Repo, build: Build, override: str | None) -> str:
                      f"client on that version and run: python3 -m mappings cache add {build.key} <steamui folder>")
 
 
-def add_build(repo: Repo, branch: str, version: str, steamui: str, package: dict | None,
+def _add_same_build(repo: Repo, twin: Build, branch: str, steamui: str | None, package: dict | None) -> list[str]:
+    """Valve ships one client version on both branches while the beta is the stable release. The second branch
+    gets the first one's build as it is: matching it again from another parent could give the same Steam build
+    two different answers."""
+    if package and twin.package and package["sha256"] != twin.package["sha256"]:
+        raise SystemExit(f"{branch}/{twin.version} has the version of {twin.key} but a different package")
+    clstamp = steam.clstamp(steamui) if steamui else None
+    if clstamp and twin.clstamp and clstamp != twin.clstamp:
+        raise SystemExit(f"{branch}/{twin.version} has the version of {twin.key} but CLSTAMP {clstamp}, not {twin.clstamp}")
+    build = Build(twin.version, branch, twin.modules, twin.kind, twin.clstamp, twin.key, package or twin.package,
+                  f"same build as {twin.key}")
+    repo.save_build(build)
+    return [f"### {build.key} ({build.kind} build" + (f", CLSTAMP {build.clstamp})" if build.clstamp else ")"),
+            f"- Same Steam version as {twin.key}: its build was copied, nothing was matched again"]
+
+
+def add_build(repo: Repo, branch: str, version: str, steamui: str | None, package: dict | None,
               parent_steamui: str | None = None, new_dump: dict | None = None) -> list[str]:
-    """Carry the chains into a new build, save it, and return report lines (Markdown)."""
+    """Carry the chains into a new build, save it, and return report lines (Markdown). Without a steamui folder,
+    the build's package is downloaded."""
     builds = repo.load_builds()
     if any(b.branch == branch and b.version == version for b in builds):
         return [f"{branch}/{version} is already in builds/"]
+    twin = next((b for b in builds if b.version == version), None)
+    if twin:
+        return _add_same_build(repo, twin, branch, steamui, package)
+    steamui = steamui or steam.fetch(repo.cache_dir, branch, version, package, log=_log)
     chains = repo.load_chains()
-    parent = parent_of(builds, branch, version)
-    other = [b for b in builds if b.branch != branch and int(b.version) < int(version)]
-    other_head = other[-1] if other else None
     clstamp = steam.clstamp(steamui)
     kind = "module" if steam.is_module_build(steamui) else "webpack"
+    parent = parent_of(builds, branch, version, kind)
+    other = [b for b in builds if b.branch != branch and int(b.version) < int(version)]
+    other_head = other[-1] if other else None
 
     if kind == "webpack":
         carried = carry.carry_webpack(parent, other_head, webpack.class_modules(steamui), version, branch,
@@ -97,8 +118,7 @@ def cmd_update(args, repo: Repo) -> int:
             if os.path.exists(repo.build_path(branch, release.version)):
                 _log(f"{branch}: {release.version} is already in builds/")
                 continue
-            path = steam.fetch(repo.cache_dir, branch, release.version, release.package, log=_log)
-            jobs.append((branch, release.version, path, release.package))
+            jobs.append((branch, release.version, None, release.package))   # downloaded by add_build, if needed
 
     report = []
     for branch, version, path, package in jobs:
@@ -114,20 +134,23 @@ def cmd_update(args, repo: Repo) -> int:
 
 # ---------- emit / verify / explain / cache ----------
 
-def build_outputs(repo: Repo) -> dict:
-    return emit.classname_mappings(repo.load_builds(), repo.load_chains(), repo.load_json(repo.ignore_path, []),
+def build_outputs(repo: Repo) -> tuple[dict, dict[str, list[str]]]:
+    """(the mappings.json data, version -> the branches that shipped it)."""
+    builds = repo.load_builds()
+    data = emit.classname_mappings(builds, repo.load_chains(), repo.load_json(repo.ignore_path, []),
                                    repo.load_json(repo.legacy_path, {}), log=lambda *_: None)
+    return data, emit.version_branches(builds)
 
 
 def cmd_emit(args, repo: Repo) -> int:
     out = args.out or os.path.join(repo.root, "out")
     os.makedirs(out, exist_ok=True)
-    data = build_outputs(repo)
+    data, branches = build_outputs(repo)
     written = [os.path.join(out, "mappings.json")]
     emit.write_json(written[0], data)
-    for branch, version in emit.latest_versions(data).items():
+    for branch, version in emit.latest_versions(branches).items():
         written.append(os.path.join(out, f"{branch}.json"))
-        emit.write_json(written[-1], emit.legacy_lists(data, version, branch))
+        emit.write_json(written[-1], emit.legacy_lists(data, version, branch, branches))
     _log("wrote " + ", ".join(os.path.relpath(p) for p in written))
     return 0
 
@@ -138,9 +161,10 @@ def cmd_verify(args, repo: Repo) -> int:
     if build is None:
         raise SystemExit(f"{args.build} is not in builds/")
     steamui = _steamui_for(repo, build, args.steamui)
-    data = build_outputs(repo)
+    data, branches = build_outputs(repo)
+    legacy = emit.legacy_lists(data, int(version), branch, branches)
     for label, resolved in (("mappings.json", verify.resolve(data, version, branch)),
-                            (f"{branch}.json", verify.resolve_legacy(emit.legacy_lists(data, int(version), branch)))):
+                            (f"{branch}.json", verify.resolve_legacy(legacy))):
         result = verify.check(resolved, steamui)
         print(f"{label}: {result['present']}/{result['names']} names resolve to a class in {args.build}'s CSS "
               f"({result['present'] / max(result['names'], 1):.1%})")
@@ -151,7 +175,7 @@ def cmd_verify(args, repo: Repo) -> int:
 
 def cmd_explain(args, repo: Repo) -> int:
     """Search the generated mappings, so names from the old translations (gamepaddialog_Field_...) are found too."""
-    data = build_outputs(repo)
+    data, branches = build_outputs(repo)
     query = args.query.lstrip(".")
     hits = 0
     for chain_id, module in data["module_mappings"].items():
@@ -163,7 +187,7 @@ def cmd_explain(args, repo: Repo) -> int:
             hits += 1
             print(f"{name}_{key}  (chain {chain_id}, key {key})")
             for version, value in sorted(history.items(), key=lambda x: int(x[0])):
-                branch = data["versions"].get(version, "older translations")
+                branch = " + ".join(branches.get(version, ["older translations"]))
                 print(f"  {branch:<18} {version:<11} {value}")
     if not hits:
         print(f"nothing in the mappings knows {args.query}")

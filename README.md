@@ -9,7 +9,7 @@ Translates Steam's CSS class names between client versions, so CSS Loader themes
 
 ## Layout
 
-- `builds/<branch>/<version>.json`: one file per Steam version: each module's classes.
+- `builds/<branch>/<version>.json`: one file per Steam version: each module's classes. A version Valve ships on both branches has the same build under each.
 - `chains.json`: every module tracked across versions.
 - `tables/`: how classes were matched in Vite-module builds.
 - `legacy/`, `ignore.json`: old translations merged into the output, and keys to skip.
