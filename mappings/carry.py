@@ -1,8 +1,9 @@
 """Carry every module chain from a build's parent to a new build.
 
 Webpack builds: the new build's class-name modules are read from its JS (webpack.py) and each is given the chain
-of the parent module with the same id, else the parent module sharing most of its keys, else a module with the same
-id in the other branch's newest build, else a new chain. This is the old webpack_id_mappings.py logic, run once
+of the parent module with the same id, else the parent module sharing most of its keys, else the one parent module
+that has all its classes unchanged, else a module with the same id in the other branch's newest build, else a new
+chain. This is the old webpack_id_mappings.py logic, run once
 per new build instead of over the whole history.
 
 Module builds (Steam's ES-module UI): most class-name objects are gone, so each parent class is found in the new
@@ -12,6 +13,7 @@ from __future__ import annotations
 import base64
 import datetime
 import hashlib
+import re
 from dataclasses import dataclass, field
 
 from . import steam
@@ -55,6 +57,19 @@ def same_classes(a: dict, b: dict) -> float:
     return sum(1 for k, v in bigger.items() if smaller.get(k) == v) / len(bigger)
 
 
+# Fewest class names (not px/ms values) a module needs for keeps_all_classes to count it
+KEPT_CLASSES_MIN = 5
+_NOT_A_CLASS = re.compile(r"[\d.]+(?:px|ms|s|em|%)?")
+
+
+def keeps_all_classes(new: dict, old: dict) -> bool:
+    """Every class name of the new module is in the old one under the same key, and there are enough of them.
+    Valve sometimes drops keys from a module (stable 1794536281 lost the ItemFocusAnim-* keyframes from the
+    library, app details and other modules), which takes its key overlap under MATCH_LIMIT although no class changed."""
+    names = {k: v for k, v in new.items() if not _NOT_A_CLASS.fullmatch(v)}
+    return len(names) >= KEPT_CLASSES_MIN and all(old.get(k) == v for k, v in names.items())
+
+
 def _ordered(modules: dict[str, Module], chain_order: list[str]) -> dict[str, Module]:
     rank = {c: i for i, c in enumerate(chain_order)}
     return dict(sorted(modules.items(), key=lambda item: rank.get(item[0], len(rank))))
@@ -90,6 +105,13 @@ def carry_webpack(parent: Build | None, other_head: Build | None, found: dict[st
             if chain not in claimed:
                 give(module_id, chain)
                 break
+
+    for module_id, classes in found.items():                     # 2b. every class kept, some keys dropped
+        if module_id in assigned:
+            continue
+        owners = [c for c, m in parent_modules.items() if c not in claimed and keeps_all_classes(classes, m.classes)]
+        if len(owners) == 1:
+            give(module_id, owners[0])
 
     other_by_id = {m.id: c for c, m in other_head.modules.items()} if other_head else {}
     for module_id in found:                                       # 3. same id in the other branch's newest build
