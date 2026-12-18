@@ -22,6 +22,10 @@ class ClassMapsTest(unittest.TestCase):
         text = "var a=`aaaaaaaaaaa-`,b=`bbbbbbbbbbb-`,c=`ccccccccccc-`;var M={A:a,B:b,C:c},N={fn(){return`}`}};"
         self.assertEqual(js.class_maps_in_text(text), [{"A": "aaaaaaaaaaa-", "B": "bbbbbbbbbbb-", "C": "ccccccccccc-"}])
 
+    def test_class_constants_keep_their_declaration_order(self):
+        text = "var b=`bbbbbbbbbbb-`,a=`aaaaaaaaaaa-`,n=`not a class`;function f(){}let c=\"_ccccccccccc-\";"
+        self.assertEqual(js.class_constants_in_text(text), ["bbbbbbbbbbb-", "aaaaaaaaaaa-", "_ccccccccccc-"])
+
 
 if __name__ == "__main__":
     unittest.main()
