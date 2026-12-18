@@ -144,7 +144,7 @@ def carry_module(parent: Build, parent_steamui: str, new_steamui: str, new_dump:
     old, new = _styles(parent_steamui), _styles(new_steamui)
     js_maps = esm_js.class_maps(new_steamui)
     old_dump = {chain: m.classes for chain, m in parent.modules.items()}
-    result = esm_matcher.match(old, new, js_maps, old_dump)
+    result = esm_matcher.match(old, new, js_maps, old_dump, esm_js.class_constants(new_steamui))
 
     table = {
         "old_build": steam.clstamp(parent_steamui),

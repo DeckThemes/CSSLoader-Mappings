@@ -9,10 +9,14 @@ module-build beta). Each stage only looks at classes no earlier stage matched:
               first comparing declaration values, then only property names
   neighbour   the same CSS source compiles to the same rule order, so the unmatched classes between two matched
               classes in an old file line up with the unmatched classes between their matches in the new file
+  overlap     a class whose rules were edited between the builds shares most of its rules, but not all, with its
+              new class: pair the two when each is the other's clear best by shared rules
+  js order    the new JS declares one constant per class it still uses, in the order of the old module's keys, so
+              the unmatched keys between two matched keys line up with the unclaimed constants between their matches
   ties        classes still indistinguishable at the end map to every candidate (themes need :is(.a,.b))
 
-unique and neighbour repeat until neither finds anything, because every round shrinks the pools. Only then are the
-remaining gaps paired by position, the least certain evidence.
+unique and neighbour repeat until neither finds anything, because every round shrinks the pools. Only then are
+overlap and js order tried, and last the remaining gaps are paired by position, the least certain evidence.
 """
 from __future__ import annotations
 import collections
@@ -31,6 +35,12 @@ HASHED_CLASS = re.compile(r"^(?=.*[0-9A-Z_-])[\w-]{21,23}$|^[\w-]{11,12}-$")
 JS_MIN_SHARED_KEYS = 3
 JS_MIN_OVERLAP = 0.8
 JS_MIN_MARGIN = 0.1
+
+# Pairing two classes by the rules they share: the pair must share this many rules and this share of the larger
+# class's rules, and the runner-up on either side must stay this far behind.
+OVERLAP_MIN_SHARED = 3
+OVERLAP_MIN_SHARE = 0.5
+OVERLAP_MIN_MARGIN = 0.25
 
 # More candidates than this is not a tie worth keeping; the class stays unmatched.
 MAX_TIE_CANDIDATES = 4
@@ -195,6 +205,91 @@ def match_neighbours(old: StyleIndex, new: StyleIndex, pools: _Pools, positional
             {o: n for o, n in by_position.items() if claims[n] == 1})
 
 
+def _best_overlaps(counters: dict, others: dict, index: dict) -> dict[str, tuple]:
+    """For every class in counters: (best partner, its share, the runner-up's share), by rules shared."""
+    best = {}
+    for name, counter in counters.items():
+        shared = collections.Counter()
+        for signature, count in counter.items():
+            for other in index.get(signature, ()):
+                shared[other] += min(count, others[other][signature])
+        total = sum(counter.values())
+        ranked = sorted(((n / max(total, sum(others[o].values())), n, o) for o, n in shared.items()), reverse=True)
+        if ranked and ranked[0][1] >= OVERLAP_MIN_SHARED:
+            best[name] = (ranked[0][2], ranked[0][0], ranked[1][0] if len(ranked) > 1 else 0.0)
+    return best
+
+
+def match_overlap(old: StyleIndex, new: StyleIndex, level: str, pools: _Pools) -> dict[str, str]:
+    """Pair classes that share most of their rules when each is the other's best partner by a clear margin.
+    level is "strict" (declaration values) or "loose" (property names only)."""
+    free_old = {n: c for n, c in getattr(old, level).items() if pools.free_old(n)}
+    free_new = {n: c for n, c in getattr(new, level).items() if pools.free_new(n)}
+    old_index, new_index = collections.defaultdict(list), collections.defaultdict(list)
+    for name, counter in free_old.items():
+        for signature in counter:
+            old_index[signature].append(name)
+    for name, counter in free_new.items():
+        for signature in counter:
+            new_index[signature].append(name)
+    forward = _best_overlaps(free_old, free_new, new_index)
+    backward = _best_overlaps(free_new, free_old, old_index)
+    found = {}
+    for name, (partner, share, runner_up) in forward.items():
+        back = backward.get(partner)
+        if (share >= OVERLAP_MIN_SHARE and share - runner_up >= OVERLAP_MIN_MARGIN
+                and back and back[0] == name and back[1] - back[2] >= OVERLAP_MIN_MARGIN):
+            found[name] = partner
+    return found
+
+
+def _share(old_counter: collections.Counter | None, new_counter: collections.Counter | None) -> float:
+    if not old_counter or not new_counter:
+        return 0.0
+    shared = sum(min(count, new_counter[signature]) for signature, count in old_counter.items())
+    return shared / max(sum(old_counter.values()), sum(new_counter.values()))
+
+
+def match_js_order(old: StyleIndex, new: StyleIndex, constants: dict[str, list[str]],
+                   old_dump: dict[str, dict[str, str]], pools: _Pools) -> dict[str, str]:
+    """Pair the unmatched keys of a module with the unclaimed class constants declared between its matched keys.
+
+    Inside such a gap a key that clearly shares the most rules with a constant gets it (two modules can have the
+    same CSS; only the declaration order tells their classes apart). What is left is paired in order when as many
+    keys as constants remain: classes the JS no longer uses have no constant, so the counts often differ.
+    """
+    position = {}
+    for file, names in constants.items():
+        for i, name in enumerate(names):
+            position.setdefault(name, (file, i))
+    found: dict[str, str] = {}
+    for module in old_dump.values():
+        if not isinstance(module, dict):
+            continue
+        keys = [v for v in dict.fromkeys(module.values())
+                if isinstance(v, str) and (v in old.strict or HASHED_CLASS.match(v))]
+        anchors = [(i, position[pools.result.map[v]]) for i, v in enumerate(keys)
+                   if v in pools.result.map and pools.result.map[v] in position]
+        for (i1, p1), (i2, p2) in zip(anchors, anchors[1:]):
+            if p1[0] != p2[0] or p2[1] <= p1[1]:
+                continue
+            claimed = set(found.values())
+            gap_old = [v for v in keys[i1 + 1 : i2] if pools.free_old(v) and v not in found]
+            gap_new = [n for n in constants[p1[0]][p1[1] + 1 : p2[1]] if pools.free_new(n) and n not in claimed]
+            if not gap_old or not gap_new:
+                continue
+            for name in list(gap_new):
+                ranked = sorted(((_share(old.loose.get(o), new.loose.get(name)), o) for o in gap_old), reverse=True)
+                runner_up = ranked[1][0] if len(ranked) > 1 else 0.0
+                if ranked[0][0] >= OVERLAP_MIN_SHARE and ranked[0][0] - runner_up >= OVERLAP_MIN_MARGIN:
+                    found[ranked[0][1]] = name
+                    gap_old.remove(ranked[0][1])
+                    gap_new.remove(name)
+            if gap_old and len(gap_old) == len(gap_new):
+                found.update(zip(gap_old, gap_new))
+    return _drop_shared_targets(found)
+
+
 def match_ties(old: StyleIndex, new: StyleIndex, pools: _Pools) -> dict[str, list[str]]:
     new_groups = collections.defaultdict(list)
     for name, counter in new.strict.items():
@@ -245,7 +340,8 @@ def match_keyframes(old: StyleIndex, new: StyleIndex, classes: dict[str, str]) -
 # ---------- all stages ----------
 
 def match(old: StyleIndex, new: StyleIndex, js_maps: list[dict[str, str]] | None = None,
-          old_dump: dict[str, dict[str, str]] | None = None) -> MatchResult:
+          old_dump: dict[str, dict[str, str]] | None = None,
+          js_constants: dict[str, list[str]] | None = None) -> MatchResult:
     result = MatchResult()
     pools = _Pools(result)
 
@@ -271,6 +367,17 @@ def match(old: StyleIndex, new: StyleIndex, js_maps: list[dict[str, str]] | None
         totals["neighbour"] += len(exact)
         progress += len(exact)
         if not progress:
+            for level in ("strict", "loose"):
+                found = match_overlap(old, new, level, pools)
+                pools.take(found, f"overlap-{level}")
+                totals["overlap"] += len(found)
+                progress += len(found)
+        if not progress and js_constants and old_dump:
+            found = match_js_order(old, new, js_constants, old_dump, pools)
+            pools.take(found, "js-order")
+            totals["js-order"] += len(found)
+            progress += len(found)
+        if not progress:
             _, by_position = match_neighbours(old, new, pools, positional=True)
             pools.take(by_position, "neighbour-position")
             totals["neighbour-position"] += len(by_position)
@@ -280,6 +387,8 @@ def match(old: StyleIndex, new: StyleIndex, js_maps: list[dict[str, str]] | None
         ("unique strict signature", totals["unique-strict"]),
         ("unique loose signature", totals["unique-loose"]),
         ("neighbour (rule order, same properties)", totals["neighbour"]),
+        ("overlap (most rules shared)", totals["overlap"]),
+        ("js order (constants declared in key order)", totals["js-order"]),
         ("neighbour (rule order, position only)", totals["neighbour-position"]),
     ]
 

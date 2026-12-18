@@ -39,6 +39,13 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(parsed[2][:3], ("keyframes", "", "spin"))
         self.assertEqual(parsed[3][2], ".e[data-x=\"{\"]")
 
+    def test_escaped_characters_are_not_syntax(self):
+        # the on-screen keyboard has one class per key: .KeyTheme_\{ and .KeyTheme_\' must not open a block or a string
+        text = r".kb .key.KeyTheme_\{{color:red}.kb .key.KeyTheme_\'{color:blue}.x{content:\}}.after{top:0}"
+        rules = [(head, body) for kind, _, head, body in css.parse(text) if kind == "rule"]
+        self.assertEqual(rules, [(r".kb .key.KeyTheme_\{", "color:red"), (r".kb .key.KeyTheme_\'", "color:blue"),
+                                 (".x", r"content:\}"), (".after", "top:0")])
+
     def test_index_records_order_and_signatures(self):
         index = css.StyleIndex()
         index.add("x.css", ".one{color:red}.two{color:blue}.one:hover{color:green}")

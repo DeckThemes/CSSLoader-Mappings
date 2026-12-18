@@ -139,6 +139,22 @@ def class_maps(steamui: str) -> list[dict[str, str]]:
     return maps
 
 
+def class_constants_in_text(text: str) -> list[str]:
+    return [value for _, value in CONSTANT.findall(text)]
+
+
+def class_constants(steamui: str) -> dict[str, list[str]]:
+    """file name -> the class names it declares as constants, in order. The bundler writes one constant per class
+    the JS still uses, in the order the CSS module defined them: the order of the old build's keys."""
+    found = {}
+    for path in chunk_files(steamui):
+        with open(path, encoding="utf-8", errors="replace") as fp:
+            names = class_constants_in_text(fp.read())
+        if names:
+            found[os.path.basename(path)] = names
+    return found
+
+
 HASH_LITERAL_ANYWHERE = re.compile(rf"[`\"']({HASH})[`\"']")
 
 

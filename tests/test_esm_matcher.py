@@ -63,6 +63,44 @@ class MatcherTest(unittest.TestCase):
         self.assertEqual(result.source["_1BBBBBBBBBBBBBBBBBBBBB"], "js")
 
 
+    def test_js_declaration_order_fills_the_gap_between_matched_keys(self):
+        # Middle has no CSS at all, and Tied has two identical candidates: only the constants' order places them
+        old_dump = {"200": {"First": "_1AAAAAAAAAAAAAAAAAAAAA", "Middle": "_1GGGGGGGGGGGGGGGGGGGGG",
+                            "Tied": "_1EEEEEEEEEEEEEEEEEEEEE", "Last": "_1DDDDDDDDDDDDDDDDDDDDD", "Gap": "16px"}}
+        constants = {"chunk~1.js": ["aaaaaaaaaaa-", "ggggggggggg-", "eeeeeeeeee2-", "ddddddddddd-"]}
+        result = matcher.match(self.old, self.new, [], old_dump, constants)
+        self.assertEqual(result.map["_1GGGGGGGGGGGGGGGGGGGGG"], "ggggggggggg-")
+        self.assertEqual(result.map["_1EEEEEEEEEEEEEEEEEEEEE"], "eeeeeeeeee2-")
+        self.assertEqual(result.source["_1EEEEEEEEEEEEEEEEEEEEE"], "js-order")
+        self.assertNotIn("_1EEEEEEEEEEEEEEEEEEEEE", result.multi)
+
+    def test_js_declaration_order_needs_as_many_constants_as_keys(self):
+        old_dump = {"200": {"First": "_1AAAAAAAAAAAAAAAAAAAAA", "One": "_1GGGGGGGGGGGGGGGGGGGGG",
+                            "Two": "_1HHHHHHHHHHHHHHHHHHHHH", "Last": "_1DDDDDDDDDDDDDDDDDDDDD"}}
+        constants = {"chunk~1.js": ["aaaaaaaaaaa-", "ggggggggggg-", "ddddddddddd-"]}
+        result = matcher.match(self.old, self.new, [], old_dump, constants)
+        self.assertNotIn("_1GGGGGGGGGGGGGGGGGGGGG", result.map)
+        self.assertNotIn("_1HHHHHHHHHHHHHHHHHHHHH", result.map)
+
+
+class OverlapTest(unittest.TestCase):
+    # one of the class's four rules was edited between the builds, so no whole signature matches any more
+    OLD = ("._1PPPPPPPPPPPPPPPPPPPPP{display:flex}._1PPPPPPPPPPPPPPPPPPPPP:hover{color:#111111}"
+           "._1PPPPPPPPPPPPPPPPPPPPP svg{width:1px}._1PPPPPPPPPPPPPPPPPPPPP.Big{height:2px}")
+    NEW = (".ppppppppppp-{display:flex}.ppppppppppp-:hover{color:#111111}"
+           ".ppppppppppp- svg{width:1px}.ppppppppppp-.Big{height:3px;top:0}")
+
+    def test_most_rules_shared_is_a_match(self):
+        result = matcher.match(index(**{"a.css": self.OLD}), index(**{"chunk~1.css": self.NEW + ".qqqqqqqqqqq-{display:flex}"}))
+        self.assertEqual(result.map["_1PPPPPPPPPPPPPPPPPPPPP"], "ppppppppppp-")
+        self.assertEqual(result.source["_1PPPPPPPPPPPPPPPPPPPPP"], "overlap-strict")
+
+    def test_two_equally_good_partners_are_not_a_match(self):
+        twin = self.NEW.replace("ppppppppppp-", "rrrrrrrrrrr-")
+        result = matcher.match(index(**{"a.css": self.OLD}), index(**{"chunk~1.css": self.NEW, "chunk~2.css": twin}))
+        self.assertNotIn("_1PPPPPPPPPPPPPPPPPPPPP", result.map)
+
+
 class SharedKeyframesNameTest(unittest.TestCase):
     def test_keyframes_follow_the_class_with_the_same_name(self):
         # .spin and @keyframes spin share one hashed name in both builds. The two animations have identical bodies

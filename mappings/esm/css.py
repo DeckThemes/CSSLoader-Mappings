@@ -42,6 +42,9 @@ def _block_end(text: str, open_brace: int) -> int:
     depth, j = 1, open_brace + 1
     while j < len(text) and depth:
         c = text[j]
+        if c == "\\":                                   # an escaped character (.KeyTheme_\{) is not syntax
+            j += 2
+            continue
         if c in "\"'":
             j = _skip_string(text, j)
             continue
@@ -59,6 +62,9 @@ def parse(text: str):
     i = start = 0
     while i < len(text):
         c = text[i]
+        if c == "\\":                                   # an escaped character (.KeyTheme_\{) is not syntax
+            i += 2
+            continue
         if c in "\"'":
             i = _skip_string(text, i)
             continue
