@@ -44,6 +44,21 @@ class WebpackCarryTest(unittest.TestCase):
         self.assertEqual(result.modules["P1P1P1P1"].id, "6")
 
 
+    def test_module_that_dropped_keys_keeps_its_chain(self):
+        kept = {f"k{i}": f"_1Kept{i}ClassClassClass" for i in range(6)}
+        dropped = {f"anim{i}": f"_1Anim{i}ClassClassClass" for i in range(8)}
+        parent = Build("100", "stable", {"P1P1P1P1": Module("1", {"Break": "600px", **kept, **dropped})})
+        found = {"5": {"Break": "600px", **kept}}                      # 7 of 15 keys: under MATCH_LIMIT
+        result = carry.carry_webpack(parent, None, found, "200", "stable", ["P1P1P1P1"])
+        self.assertEqual(result.modules["P1P1P1P1"].id, "5")
+        self.assertEqual(result.new_chains, [])
+
+    def test_kept_classes_needs_enough_class_names(self):
+        parent = Build("100", "stable", {"P1P1P1P1": Module("1", {f"k{i}": f"_1C{i}" for i in range(20)})})
+        found = {"5": {"Break": "600px", "k0": "_1C0", "k1": "_1C1"}}
+        result = carry.carry_webpack(parent, None, found, "200", "stable", ["P1P1P1P1"])
+        self.assertNotIn("P1P1P1P1", result.modules)
+
 class TranslateTest(unittest.TestCase):
     TABLE = {"map": {A: "classmatch1-"}, "multi": {B: ["tied000001-", "tied000002-"]}, "keyframes": {A: "framematch1-"}}
 
