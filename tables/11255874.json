@@ -2,7 +2,7 @@
  "old_build": "11229305",
  "new_build": "11255874",
  "parent": "stable/1794536281",
- "generated": "2026-12-18T19:05:38.034693+00:00",
+ "generated": "2026-12-18T19:57:16.225517+00:00",
  "map": {
   "-AETeIlbutpdtPQANmNIa": "eCdQEGAxYXk-",
   "-AT-2U79GiAyRO2tsfv3D": "_8djvr-VozwQ-",
@@ -17558,7 +17558,7 @@
   "_2w2ER46v56AT3A8Rf8TgPK": "unique-strict",
   "_2w3bWoo3w9AQyfG_olmXLM": "neighbour",
   "_2w3xjuBZIgZJPO9HAa5Hb0": "overlap-strict",
-  "_2w9TpQwxU7vcwaAbf3KGv_": "neighbour-position",
+  "_2w9TpQwxU7vcwaAbf3KGv_": "js-order",
   "_2wAK3tUC-GHkY390X3o4IN": "js",
   "_2wAKy-0ZkO_vhbiQCP9MgE": "unique-loose",
   "_2wBK7MqJSrj6QCxf3357yL": "js-order",
@@ -20230,7 +20230,7 @@
   "_3vx4WuuzK5gE-Ulbb7P-ve": "js",
   "_3vxqpebgJYIYNTcigTXx21": "js",
   "_3vyTQYwBNtW_e953TTBg9D": "overlap-strict",
-  "_3vzvOyI0h9mIihOEtO6wZ2": "neighbour-position",
+  "_3vzvOyI0h9mIihOEtO6wZ2": "js-order",
   "_3w87oBuwp1uLne2RzPIeqU": "neighbour",
   "_3w92Ej5Kq7nbt5WACQ6jwI": "unique-strict",
   "_3wB8-TJDTgB3JtGoSJJ02J": "unique-strict",
@@ -21345,7 +21345,7 @@
   "o21pxEUoFCE2S3-gRdBpP": "unique-strict",
   "o29h7m0XkciYtgU2Ba9N5": "unique-strict",
   "o3CaTPaXRpPyRwMhi6G9n": "unique-strict",
-  "o4dc4YuFACmgE_eLORMo1": "neighbour-position",
+  "o4dc4YuFACmgE_eLORMo1": "overlap-strict",
   "o6XqrPpvDrpRsE7SpW8qJ": "unique-strict",
   "oA7ACnFCc1ZawxkehhzQt": "unique-strict",
   "oAWNw68bqhTRPJd84QL1Z": "js-order",
@@ -21884,12 +21884,12 @@
  },
  "checks": {
   "coverage": {
-   "class_keys": 10234,
-   "translated": 10053
+   "class_keys": 10257,
+   "translated": 10076
   },
   "new_dump": {
-   "proven": 9449,
-   "covered": 9403,
+   "proven": 9472,
+   "covered": 9426,
    "wrong": 8,
    "wrong_examples": {
     "_2V2sHETNfa62yMoDwSF3_t": [
