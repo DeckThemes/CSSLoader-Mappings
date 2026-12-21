@@ -989,7 +989,6 @@
         "_1p_QrI3ixF-RAwnxad9pEm"
     ],
     "4fb9e9f2-7746-4f47-99c5-204e9bfed4db": [
-        "avatarFrame",
         "steamavatar_avatarFrame_3atbN",
         "steamavatar_avatarFrame_",
         "steamavatar_avatarFrame",
@@ -1175,7 +1174,6 @@
         "_2Ues_baZj2GagwgvY2XxCb"
     ],
     "027313ed-06f7-4649-93d8-aeaa4bddd16e": [
-        "watchingbroadcastThumbnail",
         "miniprofile_watchingbroadcastThumbnail_2u688",
         "miniprofile_watchingbroadcastThumbnail_",
         "miniprofile_watchingbroadcastThumbnail",
@@ -4544,7 +4542,6 @@
         "_2hNVNZmo17H17c3Asborfa"
     ],
     "a3fdcb3c-cc61-406b-8d8f-64cf580ee0cc": [
-        "subtitle",
         "partnereventshared_subtitle_16zOX",
         "partnereventshared_subtitle_",
         "partnereventshared_subtitle",
@@ -4666,7 +4663,6 @@
         "_35lj0GWfP_YLh7R3N-0E7Y"
     ],
     "dcfa00b1-7aac-41af-8a43-448c9a772fa9": [
-        "HelperTooltip",
         "partnereventshared_HelperTooltip_3UCPo",
         "partnereventshared_HelperTooltip_",
         "partnereventshared_HelperTooltip",
@@ -5085,17 +5081,14 @@
         "_3y7iJNKSXyBcN6xn9yYRHg"
     ],
     "5450a8a3-7ad0-4ecb-ad8a-c0acaebd5a78": [
-        "emoticon",
         "emoticon_emoticon_316r8",
         "emoticon_emoticon_",
         "emoticon_emoticon",
         "_316r8gf6PZbv2JR4fpKVey"
     ],
     "9ddd5f4d-5ce1-4904-8911-229194e3ffd9": [
-        "large",
         "emoticon_large_2mWtZ",
         "emoticon_large_",
-        "emoticon_large",
         "_2mWtZB9gvYuhLMQ5xsKs4_"
     ],
     "ec819021-533e-4f8b-a81d-ce56344581ea": [
@@ -7162,7 +7155,6 @@
         "_1CA44fHFH68DkHIPoniGpz"
     ],
     "3bb16daa-32b6-4946-b15e-196b0e99a7b5": [
-        "statusAndName",
         "personanameandstatus_statusAndName_3n8q8",
         "personanameandstatus_statusAndName_",
         "personanameandstatus_statusAndName",
@@ -7176,14 +7168,12 @@
         "_3ms2PyGmolbJQnm8GTFdFu"
     ],
     "82d6d438-edf7-42e6-85ac-f496122b9c79": [
-        "playerNickname",
         "personanameandstatus_playerNickname_3T-9P",
         "personanameandstatus_playerNickname_",
         "personanameandstatus_playerNickname",
         "_3T-9PkwXmTHyFu3b1pAn2O"
     ],
     "48cd0754-7e59-451e-abbf-2792661808c9": [
-        "playerName",
         "personanameandstatus_playerName_r62qz",
         "personanameandstatus_playerName_",
         "personanameandstatus_playerName",
@@ -7210,7 +7200,6 @@
         "_2wpaptjZY-3Gn1HOPlL85O"
     ],
     "88915b13-7a53-408b-bb18-768e1a194471": [
-        "richPresenceLabel",
         "personanameandstatus_richPresenceLabel_1k82N",
         "personanameandstatus_richPresenceLabel_",
         "personanameandstatus_richPresenceLabel",
@@ -7313,56 +7302,48 @@
         "_2GM2kkVRqL-SdkG4oQjUzY"
     ],
     "1fb66ede-a27a-4737-86bc-4778cb7f5bc5": [
-        "AudioLines",
         "chatentry_AudioLines_1Hw30",
         "chatentry_AudioLines_",
         "chatentry_AudioLines",
         "_1Hw30vL4sz7I8R99URDEft"
     ],
     "080c852f-f42c-4121-bb52-35ed998eb58d": [
-        "mentionDialogPosition",
         "suggestdialog_mentionDialogPosition_1bkUR",
         "suggestdialog_mentionDialogPosition_",
         "suggestdialog_mentionDialogPosition",
         "_1bkURvo-kTAM9QVTbhu8KU"
     ],
     "56fdf43a-8567-4ba3-99ff-786dfacfdb4a": [
-        "mentionDialog",
         "suggestdialog_mentionDialog_3cYwT",
         "suggestdialog_mentionDialog_",
         "suggestdialog_mentionDialog",
         "_3cYwTZottPHUZlRdtGxHI0"
     ],
     "682dfcc7-5ca0-44d6-853e-cac9aa635c9d": [
-        "mentionSearchText",
         "suggestdialog_mentionSearchText_3YEqW",
         "suggestdialog_mentionSearchText_",
         "suggestdialog_mentionSearchText",
         "_3YEqWFipelXM8TorxOM0-B"
     ],
     "c0dfd705-9885-4d0d-bdf2-ea600e07bd09": [
-        "suggestOption",
         "suggestdialog_suggestOption_2vKza",
         "suggestdialog_suggestOption_",
         "suggestdialog_suggestOption",
         "_2vKzaUZjsSot6P6v7AhDga"
     ],
     "3f2db2ec-307d-4f6f-b4d2-5f0c1219c187": [
-        "mentionSearchOption",
         "suggestdialog_mentionSearchOption_3KZn9",
         "suggestdialog_mentionSearchOption_",
         "suggestdialog_mentionSearchOption",
         "_3KZn9I8f0AHvfTeoLhMm7N"
     ],
     "82262a23-60f6-4173-8cb1-2e4547dc3bc6": [
-        "manyMatches",
         "suggestdialog_manyMatches_3Y9oJ",
         "suggestdialog_manyMatches_",
         "suggestdialog_manyMatches",
         "_3Y9oJ0AX3ad0QANwRsEBeh"
     ],
     "22e00e8d-3d77-4c70-92e9-e79f8edd884a": [
-        "selected",
         "suggestdialog_selected_vuyQs",
         "suggestdialog_selected_",
         "suggestdialog_selected",
@@ -7375,7 +7356,6 @@
         "_35J9NdmaC1T1fSafK7Hr6F"
     ],
     "b5e51933-b57b-405c-be61-0a73338b4541": [
-        "mentionSearchMatch",
         "suggestdialog_mentionSearchMatch_mBrO4",
         "suggestdialog_mentionSearchMatch_",
         "suggestdialog_mentionSearchMatch",
@@ -7429,7 +7409,6 @@
         "_3KAg2UX08HxGfXZZAOrPAq"
     ],
     "22abab51-cfbf-4849-be18-c691e737d361": [
-        "Speaker",
         "presenterpopup_Speaker_2B3rV",
         "presenterpopup_Speaker_",
         "presenterpopup_Speaker",
@@ -7478,14 +7457,12 @@
         "_1ctFcHjb_pwGqAc3mV4MOw"
     ],
     "03b3809c-e140-4904-9761-165cb74b2744": [
-        "BroadcastChat",
         "broadcastchat_BroadcastChat_37jsi",
         "broadcastchat_BroadcastChat_",
         "broadcastchat_BroadcastChat",
         "_37jsi2wZieYbW-LlM21QM3"
     ],
     "e9dd61e8-f34f-4db1-a514-07f1fdbc6b93": [
-        "ChatEntry",
         "broadcastchat_ChatEntry_3o0ss",
         "broadcastchat_ChatEntry_",
         "broadcastchat_ChatEntry",
@@ -11754,7 +11731,6 @@
         "_2Ze6bsh7IKjSyQRmkzuxO3"
     ],
     "2e9cc5a1-6968-41aa-bfe9-ae2662fdb5f1": [
-        "FriendsListAnchored",
         "friendslist_FriendsListAnchored_1oFDK",
         "friendslist_FriendsListAnchored_",
         "friendslist_FriendsListAnchored",
@@ -13669,7 +13645,6 @@
         "_2Th-vimU76KOpmdy45yu52"
     ],
     "fae8ca98-b1f3-411d-a74b-3836e28bcf6c": [
-        "Grid",
         "allcollections_Grid_Ma65K",
         "allcollections_Grid_",
         "allcollections_Grid",
@@ -15892,7 +15867,6 @@
         "P_15e_vOTjS3_QIZciF2B"
     ],
     "c9c05cd5-ceca-4817-8a73-c21e9d1a0987": [
-        "BoxSizerValidRegion",
         "sharedappdetailsheader_BoxSizerValidRegion_3IAVE",
         "sharedappdetailsheader_BoxSizerValidRegion_",
         "sharedappdetailsheader_BoxSizerValidRegion",
@@ -18982,7 +18956,6 @@
         "_2yDLeYzL4M39ePif4Ul1Yt"
     ],
     "b06fbb05-d2c1-407e-b281-1f35d6bc1f6a": [
-        "LearnMoreCtn",
         "deckverified_LearnMoreCtn_EEiwn",
         "deckverified_LearnMoreCtn_",
         "deckverified_LearnMoreCtn",
@@ -20524,7 +20497,6 @@
         "_12pDikfkuNH_o3MHKU1skz"
     ],
     "af1e52a4-6893-4969-94b0-ee391143bc33": [
-        "Close",
         "collectionview_Close_1t_GA",
         "collectionview_Close_",
         "collectionview_Close",
@@ -21946,7 +21918,6 @@
         "_2Q95p8Q2cZFieeOi06-FS9"
     ],
     "2b6873f6-cafa-4dfd-8f40-fc9ef62e50a0": [
-        "AppPartnerEventsBanner",
         "apppartnereventspage_AppPartnerEventsBanner_2yR2O",
         "apppartnereventspage_AppPartnerEventsBanner_",
         "apppartnereventspage_AppPartnerEventsBanner",
@@ -22321,7 +22292,6 @@
         "_1oq5UmIyzuBGGFbPZwjhy-"
     ],
     "a114fe7f-10b3-47ba-9fbb-8a63f40533fa": [
-        "StoreSaleWidgetTitle",
         "salepreviewwidgets_StoreSaleWidgetTitle_3jI46",
         "salepreviewwidgets_StoreSaleWidgetTitle_",
         "salepreviewwidgets_StoreSaleWidgetTitle",
@@ -22559,7 +22529,6 @@
         "_3tDFIp7SUI32TXtIsaJ8L7"
     ],
     "8fd1c1e5-f70c-4a3d-be4f-56f7b39ff650": [
-        "Muted",
         "salepreviewwidgets_Muted_33Uk9",
         "salepreviewwidgets_Muted_",
         "salepreviewwidgets_Muted",
@@ -23062,7 +23031,6 @@
         "_3c60uGd5A4C-QtkSe7Is6M"
     ],
     "ab3a3033-4af1-41cf-9818-3e6b11e0f83d": [
-        "WishlistButton",
         "gamehover_WishlistButton_1l89v",
         "gamehover_WishlistButton_",
         "gamehover_WishlistButton",
@@ -23138,7 +23106,6 @@
         "_24NyYCjcX9bO4_nfucq3cD"
     ],
     "99a58504-7fa9-4ea4-a5b1-78c78cfe8fe0": [
-        "ReviewScoreCount",
         "gamehover_ReviewScoreCount_1Deyv",
         "gamehover_ReviewScoreCount_",
         "gamehover_ReviewScoreCount",
@@ -24259,7 +24226,6 @@
         "_3la_16Jpa8huLqWO8GBHHw"
     ],
     "ea20cf55-cbe7-4581-ac0c-98898bb8d8f4": [
-        "ScrollSnapCarousel",
         "scrollsnapcarousel_ScrollSnapCarousel_17m-P",
         "scrollsnapcarousel_ScrollSnapCarousel_",
         "scrollsnapcarousel_ScrollSnapCarousel",
@@ -28691,7 +28657,6 @@
         "_2KYMMVVayBKt9_rEg88mBZ"
     ],
     "6be6cb4d-8ffc-4388-a74a-03709e22305f": [
-        "SearchActive",
         "serverbrowserdialog_SearchActive_B0KOf",
         "serverbrowserdialog_SearchActive_",
         "serverbrowserdialog_SearchActive",
@@ -29323,7 +29288,6 @@
         "_3liJTwFkRW2lb6WHoyomry"
     ],
     "e5be7620-35c7-4280-ab2a-4345d3f6e10b": [
-        "SSAContent",
         "ssadialog_SSAContent_3VbW-",
         "ssadialog_SSAContent_",
         "ssadialog_SSAContent",
@@ -35680,7 +35644,6 @@
         "_3Z7VQ1IMk4E3HsHvrkLNgo"
     ],
     "fcb729bb-0507-4eeb-b05e-e221cb809652": [
-        "OSX",
         "steamdesktop_OSX_m_zdw",
         "steamdesktop_OSX_",
         "steamdesktop_OSX",
@@ -35775,7 +35738,6 @@
         "_2YwTwqFtU04JgwfzXSAcSV"
     ],
     "762e4e68-24b8-4a27-b746-4e3ab2517a33": [
-        "v6",
         "shared_common_v6_3r3Le",
         "shared_common_v6_",
         "shared_common_v6",
@@ -36039,8 +36001,6 @@
         "KeyTheme_SwitchKeys_Symbols"
     ],
     "f52754f2-1bf7-49e7-9469-45440c0ba18d": [
-        "KeyTheme_Enter",
-        "KeyTheme_",
         "KeyTheme",
         "_2KhPXikozxMpbIRo_6jPxW"
     ],
@@ -36842,7 +36802,6 @@
         "_1jWuuK7bsBNe8gisOpeqHm"
     ],
     "396164b7-edb6-42e3-993b-04dc301db1aa": [
-        "FriendsListTabPanel",
         "quickaccessmenu_FriendsListTabPanel_2obg6",
         "quickaccessmenu_FriendsListTabPanel_",
         "quickaccessmenu_FriendsListTabPanel",
@@ -39062,7 +39021,6 @@
         "_1ZYKEu44O80nIIoL2UpqY6"
     ],
     "38388e26-bd7d-4d44-9502-b93987322125": [
-        "Launch",
         "discoveryqueuewizard_Launch_uZjq4",
         "discoveryqueuewizard_Launch_",
         "discoveryqueuewizard_Launch",
@@ -40697,7 +40655,6 @@
         "_2Hl8WHUkHbJY9psmoybvl2"
     ],
     "bccd0764-4a85-4aa5-bb1d-55b21b604d18": [
-        "Vertical",
         "controllersettings_devicecalibration_Vertical_G2e89",
         "controllersettings_devicecalibration_Vertical_",
         "controllersettings_devicecalibration_Vertical",
@@ -42689,7 +42646,6 @@
     "60654c2f-debf-4945-b477-8bd1e4a39a9b": [
         "controllerconfiguratorvirtualmenus_Inputs_3Ad-h",
         "Inputs",
-        "UltraNarrowRightPanel",
         "UltraNarrowRight",
         "UltraNarrowRigh",
         "_3Ad-hidSeLx_q2c9YL4rqR"
@@ -45209,7 +45165,6 @@
         "u8h1xGH418rvCZs-yFtsH"
     ],
     "948fa80d-42a3-4225-899e-6dcce2b08a3a": [
-        "VoiceSettings",
         "voicesettings_VoiceSettings_qlbf7",
         "voicesettings_VoiceSettings_",
         "voicesettings_VoiceSettings",
@@ -45438,7 +45393,6 @@
         "_2Tahk48klmNvRjqztuUEiO"
     ],
     "8cdbf5bd-58a8-42be-addf-11e57d3b362f": [
-        "FriendVoiceChat",
         "quickaccessvoicecontrolssteamdeck_FriendVoiceChat_379Hs",
         "quickaccessvoicecontrolssteamdeck_FriendVoiceChat_",
         "quickaccessvoicecontrolssteamdeck_FriendVoiceChat",
@@ -45600,21 +45554,18 @@
         "_3ibcMZAtctwgUQUmXnPubR"
     ],
     "3b5ba9c0-37e6-4803-b2d2-4ce0fb9540e1": [
-        "VoiceActive",
         "chattabs_VoiceActive_2aJAy",
         "chattabs_VoiceActive_",
         "chattabs_VoiceActive",
         "_2aJAyIssI97SggItRIJVOM"
     ],
     "63df785b-17ab-46e6-afff-e7321108c6b2": [
-        "MicMuted",
         "chattabs_MicMuted_3M3Ey",
         "chattabs_MicMuted_",
         "chattabs_MicMuted",
         "_3M3EycCbnNyIFeU_Khd-RV"
     ],
     "e5781f29-3ae0-4f8a-84ee-6408fe08e05f": [
-        "MicStatus",
         "chattabs_MicStatus_1YQL9",
         "chattabs_MicStatus_",
         "chattabs_MicStatus",
@@ -45669,7 +45620,6 @@
         "J8J3o5BtWdX2ZAOJB2AE6"
     ],
     "ba3080c5-6fc9-482c-b35d-c122fd0e587c": [
-        "UnreadGlow",
         "chattabs_UnreadGlow_2z-o5",
         "chattabs_UnreadGlow_",
         "chattabs_UnreadGlow",
@@ -48169,7 +48119,6 @@
         "Vo179IEU6N5e6421ih5zK"
     ],
     "81b73e21-b97f-4357-af06-5dadf7597483": [
-        "LoadingWrapper",
         "throbber_LoadingWrapper_3Z36h",
         "throbber_LoadingWrapper_",
         "throbber_LoadingWrapper",
@@ -48196,7 +48145,6 @@
         "_7MdwTzlZhzNS1NzYBn7Sk"
     ],
     "2f70d297-e713-45f2-a4ca-dd27ba028782": [
-        "throbber_center_wrapper",
         "throbber_throbber_center_wrapper_Yi4EM",
         "throbber_throbber_center_wrapper_",
         "throbber_throbber_center_wrapper",
@@ -48266,28 +48214,24 @@
         "_1wAwc7KLLRgbm44_3xm4ie"
     ],
     "fb31b3f6-521b-4bc5-9003-71887d2f24dd": [
-        "throbber_small",
         "throbber_throbber_small_29-XT",
         "throbber_throbber_small_",
         "throbber_throbber_small",
         "_29-XTCJVnFYwvPS6oJ6liL"
     ],
     "23ac5e65-edc2-4e2d-93ca-7da84176a97d": [
-        "throbber_medium",
         "throbber_throbber_medium_1yqSo",
         "throbber_throbber_medium_",
         "throbber_throbber_medium",
         "_1yqSoIPxWwEa9VRtAQdhdy"
     ],
     "754f2e9f-f5e7-4d2d-9085-0088fca32db9": [
-        "throbber_large",
         "throbber_throbber_large_1u2tL",
         "throbber_throbber_large_",
         "throbber_throbber_large",
         "_1u2tLqxQCBluyLGN_QvmRf"
     ],
     "ff7c53f2-964e-4d1f-8a4f-7f9e4b00c349": [
-        "throbber_xlarge",
         "throbber_throbber_xlarge_2jzZM",
         "throbber_throbber_xlarge_",
         "throbber_throbber_xlarge",
@@ -48517,7 +48461,6 @@
         "_1YqUAESt7qu1Zh60YEX9UF"
     ],
     "62f7c36d-82fc-436c-8a7f-f0cb587eb5bc": [
-        "Off",
         "toggle_Off_3_gMX",
         "toggle_Off_",
         "toggle_Off",
@@ -49286,7 +49229,6 @@
         "_8o7mUwYKsk4Du3A3WpC-2"
     ],
     "8e9fd19e-9f99-49b2-9817-1274a6be4c65": [
-        "SliderControlPanelGroup",
         "gamepadslider_SliderControlPanelGroup_MY8iY",
         "gamepadslider_SliderControlPanelGroup_",
         "gamepadslider_SliderControlPanelGroup",
@@ -50245,7 +50187,6 @@
         "zfceJhuXao-36EvDJEHKB"
     ],
     "98ac80df-079b-4a31-9241-bd45d2450cf2": [
-        "watchingbroadcast",
         "miniprofile_watchingbroadcast_wkELR",
         "miniprofile_watchingbroadcast_",
         "miniprofile_watchingbroadcast",
@@ -51016,7 +50957,6 @@
         "_1miMhQTx-6BvBZ1LsOjdgc"
     ],
     "789f45a0-13b5-4c44-95a2-25f6379cf665": [
-        "SaleSectionCtn",
         "eventbbcodeparser_SaleSectionCtn_2Xrw_",
         "eventbbcodeparser_SaleSectionCtn_",
         "eventbbcodeparser_SaleSectionCtn",
@@ -51442,7 +51382,6 @@
         "_3meBuXhr41q7X3dEQZ1qqM"
     ],
     "725bb917-1ad5-4fcc-b671-2300977e1450": [
-        "compactView",
         "personanameandstatus_compactView_34CCB",
         "personanameandstatus_compactView_",
         "personanameandstatus_compactView",
@@ -54908,7 +54847,6 @@
         "yJM1KEgR7KmdLzd9YO4Jx"
     ],
     "229be2b8-f14d-447b-8013-f3a5399a71b8": [
-        "SVGIcon_Video",
         "cloudfileuploadprogress_SVGIcon_Video_2TqYK",
         "cloudfileuploadprogress_SVGIcon_Video_",
         "cloudfileuploadprogress_SVGIcon_Video",
@@ -54969,7 +54907,6 @@
         "_1G81PcQ-b1ZAe_qs0k8eD"
     ],
     "dd1a20b9-f2c2-48d4-ba6f-dd70f1973d13": [
-        "SVGIcon_DialogCheck",
         "nominationandvote_SVGIcon_DialogCheck_1IRgd",
         "nominationandvote_SVGIcon_DialogCheck_",
         "nominationandvote_SVGIcon_DialogCheck",
@@ -56154,7 +56091,6 @@
         "_3EcEdRFCaMHk3xQ16qirtm"
     ],
     "ee22c297-abe9-47fe-b1e4-6195746bb3b2": [
-        "Pinned",
         "steamdesktopoverlay_Pinned_1dJ6y",
         "steamdesktopoverlay_Pinned_",
         "steamdesktopoverlay_Pinned",
@@ -57951,7 +57887,6 @@
         "_3zl7hhtHP1n2qvfwuh0PPY"
     ],
     "f9fcd907-9b4f-4955-83d9-50df4f50d5b3": [
-        "Smaller",
         "gamepadhomerecentgames_Smaller_1onZs",
         "gamepadhomerecentgames_Smaller_",
         "gamepadhomerecentgames_Smaller",
@@ -58480,7 +58415,6 @@
         "_3jmEJTvvk_QHIB2_P0eaME"
     ],
     "2ae3128f-1995-43b4-b838-6744a74c6c22": [
-        "Destructive",
         "gamepadcontextmenu_Destructive_3aIFv",
         "gamepadcontextmenu_Destructive_",
         "gamepadcontextmenu_Destructive",
@@ -59626,7 +59560,6 @@
         "LJRCetHqRf1kdBWmC7fxG"
     ],
     "71ca5dc4-d33b-4a81-b213-fbda9abb3704": [
-        "SVGIcon_Lock",
         "chatroommenu_SVGIcon_Lock_3QFwI",
         "chatroommenu_SVGIcon_Lock_",
         "chatroommenu_SVGIcon_Lock",
@@ -59747,7 +59680,6 @@
         "JmOY9HAvnSOFqKkvqXy9T"
     ],
     "d293ab29-ec0b-41da-bb6f-b46f44d9aa5b": [
-        "FriendVoiceChatContainer",
         "quickaccessvoicecontrolssteamdeck_FriendVoiceChatContainer_wCSHq",
         "quickaccessvoicecontrolssteamdeck_FriendVoiceChatContainer_",
         "quickaccessvoicecontrolssteamdeck_FriendVoiceChatContainer",
@@ -59789,7 +59721,6 @@
         "_22CiyRI5xv3fH_0XWyNDs8"
     ],
     "94805959-38df-4aad-b959-a00b8c6a225e": [
-        "GroupVoiceChatFriend",
         "quickaccessvoicecontrolssteamdeck_GroupVoiceChatFriend_1ziod",
         "quickaccessvoicecontrolssteamdeck_GroupVoiceChatFriend_",
         "quickaccessvoicecontrolssteamdeck_GroupVoiceChatFriend",
@@ -60657,7 +60588,6 @@
     ],
     "1d341650-0195-4b93-b7e4-dbdd2c2e306c": [
         "mainmenuapprunning_FocusedColumn_lz9Db",
-        "FocusedColumn",
         "_3moC2HsDsMTWYCzhAnW4tu"
     ],
     "137f532c-705f-4b2f-a27e-bf631aef811e": [
