@@ -38341,7 +38341,9 @@
         "gamepadhomewhatsnew_LibraryHomeWhatsNew_rvYRf",
         "gamepadhomewhatsnew_LibraryHomeWhatsNew_",
         "gamepadhomewhatsnew_LibraryHomeWhatsNew",
-        "rvYRfhjWoi57GShuRcAwP"
+        "rvYRfhjWoi57GShuRcAwP",
+        "_Kp4Buf0X_LibraryHomeWhatsNew",
+        "NVGWlxxdjGI-"
     ],
     "8dd8c051-5aeb-4120-9077-1709782d3387": [
         "BasicHomeUpdates",
@@ -38488,7 +38490,9 @@
         "gamepadhomewhatsnew_Empty_3_vx-",
         "gamepadhomewhatsnew_Empty_",
         "gamepadhomewhatsnew_Empty",
-        "_3_vx-2pckAt12-i-bUFMDj"
+        "_3_vx-2pckAt12-i-bUFMDj",
+        "_Kp4Buf0X_Empty",
+        "mTB-nmveFqw-"
     ],
     "dd8d0473-9d39-4956-8454-aece8d656df7": [
         "MultilineClippedText",
@@ -60866,5 +60870,113 @@
     "4c9326f6-eed8-4839-a077-d6714ff8241b": [
         "WarningFloatBelow",
         "NcOahVPzIJEqCPIb8UE9e"
+    ],
+    "9106dced-60da-5ce8-9cea-56e5b0564522": [
+        "_FxBmjdZI_BasicHomeUpdates",
+        "BnO3fvlCACk-"
+    ],
+    "66f6bfe7-8c58-5fd3-a829-9c65ccd479a1": [
+        "_FxBmjdZI_Darkener",
+        "_9OEsn6DT2WI-"
+    ],
+    "0dc29c47-1502-590a-8cd5-febdcff0462d": [
+        "_FxBmjdZI_EventCarousel",
+        "XPWs5jjEExY-"
+    ],
+    "574e08b7-defa-5284-bd72-194debc4f2f1": [
+        "_FxBmjdZI_EventImage",
+        "xxKtycWiKv4-"
+    ],
+    "26490306-1f20-5986-ae85-bd8592ad3d93": [
+        "_FxBmjdZI_EventImageWrapper",
+        "tz5TxwzdW9Q-"
+    ],
+    "25f6751d-8127-53a9-9680-19e381d2616d": [
+        "_FxBmjdZI_EventInfo",
+        "I-r-wFQ3AGI-"
+    ],
+    "67465283-7b08-5e64-8ba1-769fc1223ac5": [
+        "_FxBmjdZI_EventPreviewContainer",
+        "WDVDeuwBnzs-"
+    ],
+    "d5773f95-1217-5ce2-a0a5-9f9f50cf32ad": [
+        "_FxBmjdZI_EventSummary",
+        "L7pczLaOYP0-"
+    ],
+    "8cbd29bd-4192-5a0d-be97-e4bf397bb09b": [
+        "_FxBmjdZI_EventTime",
+        "i3-3ffdE-pA-"
+    ],
+    "c89db41b-2d5b-552c-a745-4ceddce44d51": [
+        "_FxBmjdZI_EventType",
+        "M5eNbinGTuM-"
+    ],
+    "f886a738-9caa-599f-8659-56f5e40e04de": [
+        "_FxBmjdZI_EventType10",
+        "qw25aQLkqGQ-"
+    ],
+    "608a33c8-80f4-5b03-ba65-37474527a64a": [
+        "_FxBmjdZI_EventType11",
+        "CG9DLYHpGx4-"
+    ],
+    "f21d093d-99c5-5ea6-b1be-cb4e2e82aa05": [
+        "_FxBmjdZI_EventType13",
+        "_6SjNuAtPi1M-"
+    ],
+    "c9cff20c-cdbc-54ee-834c-0de99f1b6517": [
+        "_FxBmjdZI_EventType14",
+        "MJ5B-nLHKGM-"
+    ],
+    "f8ed04e5-9da6-59a3-8ec3-316f1c310a41": [
+        "_FxBmjdZI_EventType15",
+        "pYdxOvAHP-E-"
+    ],
+    "f3d615e0-90ac-56cd-98e4-4f1b5437284d": [
+        "_FxBmjdZI_EventType23",
+        "ZN9pjfDnehk-"
+    ],
+    "8d183e29-4cf3-5921-870c-782a28ff5551": [
+        "_FxBmjdZI_EventType28",
+        "qzVbdPhB8OM-"
+    ],
+    "732bb10b-e9c5-5673-bcfd-93e62b3caced": [
+        "_FxBmjdZI_EventType35",
+        "cKNTfOJDxI0-"
+    ],
+    "bd385541-f43e-50d0-a732-d6ec80bc8e60": [
+        "_FxBmjdZI_GameIcon",
+        "EhH2-hoozxs-"
+    ],
+    "68ad8272-f799-5fed-b03d-ac8f29a28343": [
+        "_FxBmjdZI_GameIconAndName",
+        "dJqzHJwwVZI-"
+    ],
+    "e1ac8198-8451-542f-b953-51a4a4fadb44": [
+        "_FxBmjdZI_GameName",
+        "QlMWzukoRRw-"
+    ],
+    "bd39b143-e5ae-56d8-897e-ddc4d6c93682": [
+        "_FxBmjdZI_Inner",
+        "_1PR9YJ1Ard0-"
+    ],
+    "c1f1e6bc-6ade-58f8-a446-a8f1c87d3755": [
+        "_FxBmjdZI_Loading",
+        "tdSNmlT-lKI-"
+    ],
+    "8fa3a5e7-e08f-5a7e-974e-91687d86db17": [
+        "_FxBmjdZI_MultilineClippedText",
+        "_59A0wi0DFWE-"
+    ],
+    "12d27e09-1a7d-5565-88a1-333c42f1c58f": [
+        "_FxBmjdZI_OuterWrapper",
+        "ErxhA6nTITA-"
+    ],
+    "e163b099-6731-58c3-9225-f097580aa492": [
+        "_FxBmjdZI_SummaryText",
+        "_6BeXdlFBri8-"
+    ],
+    "5d00e2e3-9c64-5991-b188-c23ba5cb07e2": [
+        "_FxBmjdZI_Title",
+        "uumYw3cDsgI-"
     ]
 }
